@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Descarga Plazaopos</title>
+<meta name="description" content="Plazaopos, la app para preparar tus oposiciones: temario, tests, audios y exámenes de convocatorias anteriores.">
+<meta property="og:title" content="Descarga Plazaopos">
+<meta property="og:description" content="La app para preparar tus oposiciones. Con el código FONSI7, 7 días de premium gratis.">
+<meta property="og:site_name" content="Plazaopos">
+<meta name="apple-itunes-app" content="app-id=6802785630">
+<style>
+  :root { --fondo:#F4F7FB; --tarjeta:#fff; --texto:#162433; --suave:#5B6B7C; --azul:#0B67BC; }
+  @media (prefers-color-scheme: dark) { :root { --fondo:#161C24; --tarjeta:#212B36; --texto:#F1F5F9; --suave:#A3B1C2; } }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; background:var(--fondo);
+         color:var(--texto); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; padding:24px 16px; }
+  .t { background:var(--tarjeta); border-radius:22px; padding:32px 24px; max-width:420px; width:100%; text-align:center;
+       box-shadow:0 10px 30px rgba(0,0,0,.12); }
+  h1 { font-size:22px; margin:0 0 10px; }
+  p { color:var(--suave); line-height:1.5; margin:0 0 22px; }
+  .c { display:inline-block; background:#E8F1FB; color:var(--azul); font-weight:800; letter-spacing:.06em; border-radius:10px;
+       padding:6px 14px; margin:0 0 18px; }
+  a.b { display:block; text-decoration:none; background:var(--azul); color:#fff; font-weight:700; border-radius:14px;
+        padding:14px; margin:10px 0; }
+  a.b.s { background:transparent; color:var(--azul); border:2px solid var(--azul); }
+</style>
+</head>
+<body>
+<div class="t">
+  <h1>Plazaopos</h1>
+  <p id="m">Te llevamos a tu tienda…</p>
+  <div class="c">Código FONSI7 · 7 días de premium gratis</div>
+  <a class="b" id="ios" href="https://apps.apple.com/es/app/plazaopos/id6802785630">Descargar en iPhone o iPad</a>
+  <a class="b s" id="and" href="https://play.google.com/store/apps/details?id=es.plazaopos.app&referrer=utm_source%3Dinstagram%26utm_medium%3Denlace%26utm_campaign%3Dfonsi">Descargar en Android</a>
+</div>
+<script>
+  // Cada móvil a su tienda. En ordenador (o si algo falla) se quedan los dos botones.
+  var ua = navigator.userAgent || "";
+  var ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  var android = /Android/i.test(ua);
+  if (ios) {
+    location.replace("https://apps.apple.com/es/app/plazaopos/id6802785630");
+  } else if (android) {
+    location.href = "market://details?id=es.plazaopos.app&referrer=utm_source%3Dinstagram%26utm_medium%3Denlace%26utm_campaign%3Dfonsi";
+    setTimeout(function () { location.replace("https://play.google.com/store/apps/details?id=es.plazaopos.app&referrer=utm_source%3Dinstagram%26utm_medium%3Denlace%26utm_campaign%3Dfonsi"); }, 1200);
+  } else {
+    document.getElementById("m").textContent = "Elige tu tienda:";
+  }
+</script>
+</body>
+</html>
