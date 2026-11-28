@@ -9,5 +9,8 @@
         "paths": ["/compartido*"]
       }
     ]
+  },
+  "webcredentials": {
+    "apps": ["CG4CT4T93B.es.plazaopos.app"]
   }
 }
