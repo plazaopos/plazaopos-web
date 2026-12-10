@@ -544,71 +544,60 @@ font-size:28px;
 }
 
 /* ===================================== */
-/* BOTONES DE ORDENADOR (Windows y Mac) */
+/* DESCARGAS: móvil arriba, ordenador abajo */
 /* ===================================== */
 
-.buttons-pc{
-margin-top:22px;
+.descargas{
+display:grid;
+grid-template-columns:max-content 300px 300px;
+justify-content:start;
+gap:18px 22px;
+align-items:center;
 }
 
-.pc-label{
-color:rgba(255,255,255,.85);
-font-size:16px;
+.descargas .apple,
+.descargas .google{
+width:100%;
+}
+
+.fila-label{
+color:rgba(255,255,255,.9);
+font-size:17px;
 font-weight:600;
 display:flex;
 align-items:center;
-gap:8px;
-}
-
-.pc{
-display:flex;
-align-items:center;
-justify-content:center;
-gap:10px;
-padding:12px 26px;
-border-radius:12px;
-font-size:16px;
-font-weight:600;
-text-decoration:none;
-color:#fff;
-background:rgba(255,255,255,.16);
-border:1.5px solid rgba(255,255,255,.55);
-transition:.25s;
+gap:9px;
 white-space:nowrap;
+padding-right:10px;
 }
 
-.pc:hover{
-transform:translateY(-3px);
-background:rgba(255,255,255,.26);
-}
-
-.pc i{
-font-size:19px;
+.fila-label i{
+width:20px;
+text-align:center;
 }
 
 .pc-nota{
-margin-top:14px;
+margin-top:18px;
 color:rgba(255,255,255,.8);
 font-size:14px;
 }
 
 @media (max-width:900px){
 
-.buttons-pc{
-flex-direction:row;
-flex-wrap:wrap;
-justify-content:center;
-gap:12px;
+.descargas{
+grid-template-columns:1fr;
+justify-items:center;
+gap:14px;
 }
 
-.pc-label{
-width:100%;
-justify-content:center;
+.descargas .apple,
+.descargas .google{
+max-width:330px;
 }
 
-.pc{
-flex:1;
-max-width:160px;
+.fila-label{
+margin-top:10px;
+padding-right:0;
 }
 
 .pc-nota{
