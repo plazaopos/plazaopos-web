@@ -542,3 +542,77 @@ font-size:28px;
 }
 
 }
+
+/* ===================================== */
+/* BOTONES DE ORDENADOR (Windows y Mac) */
+/* ===================================== */
+
+.buttons-pc{
+margin-top:22px;
+}
+
+.pc-label{
+color:rgba(255,255,255,.85);
+font-size:16px;
+font-weight:600;
+display:flex;
+align-items:center;
+gap:8px;
+}
+
+.pc{
+display:flex;
+align-items:center;
+justify-content:center;
+gap:10px;
+padding:12px 26px;
+border-radius:12px;
+font-size:16px;
+font-weight:600;
+text-decoration:none;
+color:#fff;
+background:rgba(255,255,255,.16);
+border:1.5px solid rgba(255,255,255,.55);
+transition:.25s;
+white-space:nowrap;
+}
+
+.pc:hover{
+transform:translateY(-3px);
+background:rgba(255,255,255,.26);
+}
+
+.pc i{
+font-size:19px;
+}
+
+.pc-nota{
+margin-top:14px;
+color:rgba(255,255,255,.8);
+font-size:14px;
+}
+
+@media (max-width:900px){
+
+.buttons-pc{
+flex-direction:row;
+flex-wrap:wrap;
+justify-content:center;
+gap:12px;
+}
+
+.pc-label{
+width:100%;
+justify-content:center;
+}
+
+.pc{
+flex:1;
+max-width:160px;
+}
+
+.pc-nota{
+text-align:center;
+}
+
+}
