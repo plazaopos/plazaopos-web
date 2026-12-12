@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Te han compartido un tema · Plazaopos</title>
-<meta name="description" content="Abre este tema subrayado en Plazaopos, la app para preparar tus oposiciones.">
-<meta property="og:title" content="Te han compartido un tema subrayado">
-<meta property="og:description" content="Ábrelo en Plazaopos y estudia con sus subrayados.">
+<meta name="description" content="Abre este tema en Plazaopos, la app para preparar tus oposiciones: léelo con sus subrayados o escúchalo en audio.">
+<meta property="og:title" content="Te han compartido un tema de Plazaopos">
+<meta property="og:description" content="Ábrelo en la app: léelo subrayado o escúchalo en audio.">
 <meta property="og:site_name" content="Plazaopos">
 <meta name="apple-itunes-app" content="app-id=6802785630">
 <style>
@@ -40,11 +40,24 @@
   (function () {
     var IOS = "https://apps.apple.com/es/app/plazaopos/id6802785630";
     var ANDROID = "https://play.google.com/store/apps/details?id=es.plazaopos.app";
+    var PWA = "https://app.plazaopos.es/compartido";
     var q = location.search || "";
+    var codigo = new URLSearchParams(q).get("codigo") || "";
+    var audio = codigo.indexOf("audio~") === 0;
     var ua = navigator.userAgent || "";
     var esIos = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && "ontouchend" in document);
     var esAndroid = /Android/i.test(ua);
-    var abrir = document.getElementById("abrir"), tienda = document.getElementById("tienda");
+    var esMac = !esIos && /Macintosh/.test(ua);
+    var $ = function (id) { return document.getElementById(id); };
+    var abrir = $("abrir"), tienda = $("tienda");
+
+    if (audio) {
+      document.title = "Te han compartido un audiotema · Plazaopos";
+      document.querySelector(".i").textContent = "🎧";
+      document.querySelector("h1").innerHTML = "Te han compartido un <mark>audiotema</mark>";
+      $("txt").textContent = "Ábrelo en Plazaopos para escucharlo.";
+    }
+
     // Esquema propio de la app: abre la app aunque el enlace universal no haya saltado.
     var esquema = "plazaopos://plazaopos.com/compartido" + q;
     if (esAndroid) {
@@ -58,12 +71,21 @@
     } else if (esIos) {
       abrir.href = esquema;
       tienda.href = IOS; tienda.textContent = "Descargar en App Store";
+    } else if (esMac) {
+      // Mac: si tiene la app instalada, el esquema la abre; si no, la
+      // versión del navegador lo abre igual, sin instalar nada.
+      abrir.href = esquema; abrir.textContent = "Abrir en la app de Mac";
+      tienda.href = PWA + q; tienda.textContent = "Abrir en el navegador";
+      var m = tienda.cloneNode(true); m.href = IOS; m.textContent = "Descargar para Mac"; m.className = "b s";
+      tienda.parentNode.insertBefore(m, $("nota"));
+      $("nota").textContent = "¿No tienes la app en el Mac? Ábrelo en el navegador o descárgala desde la Mac App Store.";
     } else {
-      abrir.style.display = "none";
-      tienda.href = IOS; tienda.textContent = "App Store";
-      var g = tienda.cloneNode(true); g.href = ANDROID; g.textContent = "Google Play"; g.className = "b s";
-      tienda.parentNode.insertBefore(g, document.getElementById("nota"));
-      document.getElementById("txt").textContent = "Abre este enlace en tu móvil, con Plazaopos instalada.";
+      // Windows y otros ordenadores: la versión de ordenador es la web
+      // (si la tiene instalada, el navegador la abre en su ventana).
+      abrir.href = PWA + q; abrir.textContent = "Abrir en Plazaopos";
+      tienda.style.display = "none";
+      $("nota").textContent = "Se abre la versión de ordenador de Plazaopos.";
+      setTimeout(function () { location.href = PWA + q; }, 400);
     }
   })();
 </script>
