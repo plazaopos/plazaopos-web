@@ -682,3 +682,34 @@ text-align:center;
 }
 
 }
+
+/* Capturas (31/12/26): son una tira continua, van pegadas unas a otras */
+.gallery{
+gap:0;
+}
+
+.gallery img{
+width:auto;
+border-radius:0;
+box-shadow:none;
+}
+
+.gallery img:hover{
+transform:none;
+box-shadow:none;
+}
+
+.gallery img:first-child{
+border-radius:30px 0 0 30px;
+}
+
+.gallery img:last-child{
+border-radius:0 30px 30px 0;
+}
+
+@media (max-width:900px){
+.gallery img{
+width:240px;
+height:auto;
+}
+}
